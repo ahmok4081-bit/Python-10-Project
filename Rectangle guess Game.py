@@ -1,39 +1,23 @@
-import random
-
-
-class Point:
-    def __init__(self, x, y):
-        self.x = x
+class point:
+    def __init__(self, x , y):
+        self.x = x 
         self.y = y
+    def guess_condition(self,lowerleft, upperright):
+        if lowerleft[0] <= x_value <= upperright[0] and lowerleft[1] <= y_value <= upperright[1] :
+            return True
+        else:
+            return False
 
-    def guess_condition(self, lowerleft, upperright):
-        return (
-            lowerleft[0] <= self.x <= upperright[0]
-            and lowerleft[1] <= self.y <= upperright[1]
-        )
-
+x_value = float(input("guess the value in the x: " ))
+y_value = float(input("guess the value in the y: "))
+point_value = point(x_value, y_value)
 
 class Rectangle:
     def __init__(self, lowerleft, upperright):
         self.lowerleft = lowerleft
         self.upperright = upperright
 
-
-x_values = sorted(random.sample(range(1, 5), 2))
-y_values = sorted(random.sample(range(2, 7), 2))
-rectangle = Rectangle(
-    [x_values[0], y_values[0]],
-    [x_values[1], y_values[1]],
-)
-print(f"Lower-left: {rectangle.lowerleft}")
-print(f"Upper-right: {rectangle.upperright}")
-
-x_value = float(input("Guess the value of x: "))
-y_value = float(input("Guess the value of y: "))
-point_value = Point(x_value, y_value)
-
-print(
-    "Your point is inside the rectangle."
-    if point_value.guess_condition(rectangle.lowerleft, rectangle.upperright)
-    else "Your point is outside the rectangle."
-)
+rechangle_value = Rectangle([1, 2], [4,6])
+print(f"The value of lowerleft is x is {rechangle_value.lowerleft[0]} y is {rechangle_value.lowerleft[1]}")
+print(f"The value of upperleft is x is {rechangle_value.upperright[0]} y is {rechangle_value.upperright[1]}")
+print(rechangle_value.lowerleft[0])
