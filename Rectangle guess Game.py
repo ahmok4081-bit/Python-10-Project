@@ -19,10 +19,14 @@ class Rectangle:
         self.upperright = upperright
 
 
-rectangle = Rectangle([1, 2], [4, 6])
-random_x = random.randint(rectangle.lowerleft[0], rectangle.upperright[0])
-random_y = random.randint(rectangle.lowerleft[1], rectangle.upperright[1])
-print(f"Random point: ({random_x}, {random_y})")
+x_values = sorted(random.sample(range(1, 5), 2))
+y_values = sorted(random.sample(range(2, 7), 2))
+rectangle = Rectangle(
+    [x_values[0], y_values[0]],
+    [x_values[1], y_values[1]],
+)
+print(f"Lower-left: {rectangle.lowerleft}")
+print(f"Upper-right: {rectangle.upperright}")
 
 x_value = float(input("Guess the value of x: "))
 y_value = float(input("Guess the value of y: "))
