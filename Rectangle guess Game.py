@@ -16,6 +16,8 @@ class Rectangle:
             return True
         else:
             return False
+    def area(self, point):
+        return float((self.upperright[0] - self.lowerleft[0]) * (self.upperright[1] - self.upperright[0]))
 
 
 # Create a rectangle
@@ -28,6 +30,7 @@ print(f"Upper-right: {rectangle_value.upperright}")
 # Get user input
 x_value = float(input("Guess the value of x: "))
 y_value = float(input("Guess the value of y: "))
+Input_the_area = float(input("Guess the area: "))
 
 # Create a point object
 point_value = Point(x_value, y_value)
@@ -37,3 +40,6 @@ if rectangle_value.guess_condition(point_value):
     print("Congratulations! Your point is inside the rectangle.")
 else:
     print("Sorry! Your point is outside the rectangle.")
+    print('your area oof by ', Rectangle.area - Input_the_area)
+
+
