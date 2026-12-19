@@ -7,6 +7,7 @@ class Point:
         self.y = y
 
     def falls_in_rectangle(self, rectangle):
+        # point1.x and point2.x is python  generate code
         if rectangle.point1.x < self.x < rectangle.point2.x \
                 and rectangle.point1.y < self.y < rectangle.point2.y:
             return True
@@ -21,6 +22,7 @@ class Rectangle:
         self.point2 = point2
 
     def area(self):
+        # composition .x .y from another class constructor
         return (self.point2.x - self.point1.x) * \
                (self.point2.y - self.point1.y)
 # we are going to diaplay what ever the reandom value to draw our ractangle
@@ -43,10 +45,12 @@ class drawRectangle(Rectangle):
         myturtle.forward(self.point2.x - self.point1.x)
         myturtle.left(90)
         myturtle.forward(self.point2.y - self.point1.y)
-
+        # point (x , y)
 point1 = Point(randint(-150, 0), randint(-100, 0))
 point2 = Point(point1.x + randint(50, 150),
                point1.y + randint(50, 150))
+# point1 and point2 is not the paramator of it own it is the object of the class point
+#and because it 
 rectangle = drawRectangle(point1, point2)
 rectangle.draw()
 turtle.done()
