@@ -48,13 +48,14 @@ class grapic_user_interface(Rectangle):
         myturtle.forward(width)
         myturtle.left(90)
         myturtle.forward(height)
-
-
 rectangle = grapic_user_interface(point_object1, point_object2)
+class GUI_point(Point):
+    def draw(self, canvas, size = 5, color = 'red'):
+        canvas.penup()
+        canvas.goto(self.x, self.y)
+        canvas.pendown()
+        canvas.dot(size, color)
 
-myturtle = turtle.Turtle()
-
-rectangle.draw(myturtle)
 
 
 print("Rectangle Coordinates: ",
@@ -63,13 +64,16 @@ print("Rectangle Coordinates: ",
       rectangle.point2.x, ",",
       rectangle.point2.y)
 
-user_point = Point(float(input("Guess x: ")), float(input("Guess y: ")))
+user_point = GUI_point(float(input("Guess x: ")), float(input("Guess y: ")))
 user_area = float(input("Guess rectangle area: "))
-
 print("Your point was inside rectangle: ",
       user_point.falls_in_rectangle(rectangle))
 
 print("Your area was off by: ",
       rectangle.area() - user_area)
-
+############################
+myturtle = turtle.Turtle()
+rectangle.draw(myturtle)
+user_point.draw(myturtle)
 turtle.done()
+
