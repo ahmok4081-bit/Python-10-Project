@@ -16,8 +16,8 @@ class Point:
             return False
 
 
-point_object1 = Point(randint(0, 9), randint(0, 9))
-point_object2 = Point(randint(10, 19), randint(10, 19))
+point_object1 = Point(randint(0, 400), randint(0, 400))
+point_object2 = Point(randint(10, 400), randint(10, 400))
 
 
 class Rectangle:
@@ -34,17 +34,20 @@ class Rectangle:
 class grapic_user_interface(Rectangle):
 
     def draw(self, myturtle):
+        width = self.point2.x - self.point1.x
+        height = self.point2.y - self.point1.y
+
         myturtle.penup()
-        myturtle.goto(50, 75)
+        myturtle.goto(self.point1.x - 200, self.point1.y - 150)
         myturtle.pendown()
 
-        myturtle.forward(100)
+        myturtle.forward(width)
         myturtle.left(90)
-        myturtle.forward(150)
+        myturtle.forward(height)
         myturtle.left(90)
-        myturtle.forward(100)
+        myturtle.forward(width)
         myturtle.left(90)
-        myturtle.forward(150)
+        myturtle.forward(height)
 
 
 rectangle = grapic_user_interface(point_object1, point_object2)
@@ -53,7 +56,6 @@ myturtle = turtle.Turtle()
 
 rectangle.draw(myturtle)
 
-print(rectangle.area())
 
 print("Rectangle Coordinates: ",
       rectangle.point1.x, ",",
