@@ -5,14 +5,18 @@ class Point:
     def __init__(self, x, y):
         self.x = x
         self.y = y
-    # the this method take the rectangle object as a ar
+    # the this method take the rectangle object as a argument
     def falls_in_rectangle(self, rectangle):
+            # generate number menual Number  generate number
         if rectangle.point1.x < self.x < rectangle.point2.x \
                 and rectangle.point1.y < self.y < rectangle.point2.y:
             return True
         else:
             return False
- 
+                #if rectangle.point1.x
+point_object1 = Point(randint(0, 9), randint(0, 9))
+point_object2 = Point(randint(10, 19), randint(10, 19))
+
  
 class Rectangle:
  
@@ -26,8 +30,9 @@ class Rectangle:
  
  
 # Create rectangle object
-rectangle = Rectangle(Point(randint(0, 9), randint(0, 9)), 
-              Point(randint(10, 19), randint(10, 19)))
+# One class contains an object created from another class.
+####The paramater value here is depend on what ever the value of the onject of the class Point
+rectangle = Rectangle(point_object1, point_object2)
  
 # Print rectangle coordinates
 print("Rectangle Coordinates: ",
