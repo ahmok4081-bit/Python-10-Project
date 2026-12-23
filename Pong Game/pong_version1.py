@@ -31,7 +31,7 @@ class Paddle:
         self.y -= 20
         self.paddle.sety(self.y)
  ########### my idea       
-    def gap_between_paddle(self, GAP = 30, screen_wide = 800 ):
+    def gap_between_paddle(self, GAP = 30, screen_wide = 400 ):
         self.GAP = GAP
         self.screen_wide = screen_wide
         return self.screen_wide / 2 - self.GAP - self.width / 2
@@ -41,13 +41,13 @@ class Paddle:
 
 
 
-left_paddle = Paddle(150, 0, 20, 100)
-right_paddle = Paddle(-150, 0, 20, 100)
+left_paddle = Paddle(-1, 0, 20, 100)
+right_paddle = Paddle(1, 0, 20, 100)
 #use method
 
 
 
-
+######### gap of the paddle
 right_paddle.x = right_paddle.gap_between_paddle()
 right_paddle.paddle.setx(right_paddle.x)
 left_paddle.x = -left_paddle.gap_between_paddle()
